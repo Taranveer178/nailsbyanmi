@@ -211,7 +211,7 @@ export default function AdminDashboard({ onBackToSite }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F5F1] text-[#2F2C29] flex flex-col lg:h-screen lg:min-h-0 lg:overflow-hidden">
+    <div className="admin-panel min-h-screen bg-[#F6F5F1] text-[#2F2C29] flex flex-col lg:h-screen lg:min-h-0 lg:overflow-hidden">
       {/* Top Sticky Admin Bar */}
       <AdminHeader
         onBackToSite={onBackToSite}

@@ -42,7 +42,7 @@ export default function AdminLogin({ onBackToSite, notice }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#F6F5F1] text-[#2F2C29] px-4 py-10 grid place-items-center">
+    <main className="admin-panel min-h-screen bg-[#F6F5F1] text-[#2F2C29] px-4 py-10 grid place-items-center">
       <section className="w-full max-w-[420px] border border-[#2F2C29]/15 bg-white p-6 sm:p-8 rounded-[3px] shadow-[0_20px_60px_rgba(47,44,41,0.08)]">
         <button
           type="button"
