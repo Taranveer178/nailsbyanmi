@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, LockKeyhole, LogIn, Sparkles } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, LogIn, Sparkles } from "lucide-react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { getFirebaseAuth } from "../firebase";
 
@@ -23,6 +23,7 @@ const getSignInError = (error) => {
 export default function AdminLogin({ onBackToSite, notice }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -90,14 +91,29 @@ export default function AdminLogin({ onBackToSite, notice }) {
           </label>
           <label className="block text-[13px] font-medium text-[#403B35]">
             Password
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="mt-1.5 block w-full rounded-[2px] border border-[#2F2C29]/20 bg-white px-3 py-2.5 text-[14px] outline-none focus:border-[#8A755F] focus:ring-2 focus:ring-[#8A755F]/15"
-            />
+            <span className="relative mt-1.5 block">
+              <input
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="block w-full rounded-[2px] border border-[#2F2C29]/20 bg-white py-2.5 pl-3 pr-11 text-[14px] outline-none focus:border-[#8A755F] focus:ring-2 focus:ring-[#8A755F]/15"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((isVisible) => !isVisible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 inline-flex items-center px-3 text-[#6E6961] hover:text-[#2F2C29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8A755F]"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </span>
           </label>
           <button
             type="submit"
