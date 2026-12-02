@@ -101,11 +101,11 @@ function BeforeAfterCard({ item, index }) {
 
           <div
             style={{ left: `${sliderPos}%` }}
-            className="absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_12px_rgba(0,0,0,0.45)] z-20 pointer-events-none -translate-x-1/2"
+            className="before-after-slider__divider absolute top-0 bottom-0 w-[2px] z-20 pointer-events-none -translate-x-1/2"
           >
             <div
-              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#2F2C29] text-[#F6F5F1] border-2 border-white flex items-center justify-center shadow-lg transition-transform duration-200 ${
-                isDragging ? "scale-110 bg-[#8A755F]" : "group-hover:scale-105"
+              className={`before-after-slider__handle absolute top-1/2 left-1/2 ${
+                isDragging ? "is-dragging" : ""
               }`}
             >
               <MoveHorizontal className="w-4 h-4 stroke-[2]" />

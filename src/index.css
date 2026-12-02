@@ -1,5 +1,50 @@
 @import "tailwindcss";
 
+@media (min-width: 1024px) {
+  .admin-panel-scroll {
+    scrollbar-width: none;
+  }
+
+  .admin-panel-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.before-after-slider__divider {
+  background-color: #f6f5f1;
+  box-shadow:
+    0 0 0 1px rgba(138, 117, 95, 0.9),
+    0 0 12px rgba(30, 28, 25, 0.45);
+}
+
+.before-after-slider__handle {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f6f5f1;
+  border-radius: 9999px;
+  background-color: #8a755f;
+  color: #f6f5f1;
+  box-shadow: 0 4px 14px rgba(30, 28, 25, 0.35);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.group:hover .before-after-slider__handle {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.before-after-slider__handle.is-dragging {
+  background-color: #2f2c29;
+  box-shadow: 0 0 0 4px rgba(138, 117, 95, 0.4), 0 4px 14px rgba(30, 28, 25, 0.4);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
 @layer base {
   html,
   body,

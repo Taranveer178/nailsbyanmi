@@ -6,7 +6,7 @@ export default function SectionList({
   onSelectSection,
 }) {
   return (
-    <aside className="w-full lg:w-[300px] xl:w-[320px] shrink-0">
+    <aside className="w-full lg:h-full lg:min-h-0 lg:w-[300px] xl:w-[320px] shrink-0">
       {/* MOBILE: Section Picker */}
       <div className="lg:hidden bg-[#DFD6C7]/55 border-b border-[#2F2C29]/10 px-4 py-3">
         <div className="flex items-center justify-between mb-2">
@@ -36,7 +36,7 @@ export default function SectionList({
       </div>
 
       {/* DESKTOP: Sticky Sidebar Section List */}
-      <div className="hidden lg:block sticky top-24 bg-white border border-[#2F2C29]/12 rounded-[3px] overflow-hidden shadow-[0_12px_30px_-15px_rgba(47,44,41,0.08)]">
+      <div className="hidden lg:flex lg:h-full lg:min-h-0 lg:flex-col bg-white border border-[#2F2C29]/12 rounded-[3px] overflow-hidden shadow-[0_12px_30px_-15px_rgba(47,44,41,0.08)]">
         <div className="px-5 py-4 bg-[#DFD6C7]/55 border-b border-[#2F2C29]/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Images className="w-4 h-4 text-[#8A755F]" />
@@ -49,7 +49,7 @@ export default function SectionList({
           </span>
         </div>
 
-        <nav className="divide-y divide-[#2F2C29]/10">
+        <nav className="admin-panel-scroll lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain divide-y divide-[#2F2C29]/10">
           {sections.map((sec) => {
             const isActive = sec.id === activeSectionId;
             return (
