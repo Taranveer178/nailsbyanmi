@@ -84,7 +84,7 @@ export default function SectionList({
                       }`}
                     >
                       {sec.items.length}{" "}
-                      {sec.items.length === 1 ? "image" : "images"}
+                      {sec.items.length === 1 ? "item" : "items"}
                     </p>
                   </div>
                 </div>

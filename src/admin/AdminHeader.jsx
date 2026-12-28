@@ -1,6 +1,12 @@
 import { ArrowLeft, LogOut, Plus, Sparkles } from "lucide-react";
 
-export default function AdminHeader({ onBackToSite, onOpenAddModal, onSignOut, syncStatus }) {
+export default function AdminHeader({
+  onBackToSite,
+  onOpenAddModal,
+  onSignOut,
+  syncStatus,
+  isVideoSection,
+}) {
   return (
     <header className="sticky top-0 z-40 w-full bg-[#1E1C19] text-[#F6F5F1] border-b border-white/10">
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4 flex items-center justify-between gap-3">
@@ -26,7 +32,7 @@ export default function AdminHeader({ onBackToSite, onOpenAddModal, onSignOut, s
               </span>
             </div>
             <h1 className="text-[16px] sm:text-[19px] font-medium text-white leading-tight truncate">
-              Studio Image Manager
+              Studio Content Manager
             </h1>
           </div>
         </div>
@@ -51,14 +57,16 @@ export default function AdminHeader({ onBackToSite, onOpenAddModal, onSignOut, s
           >
             <LogOut className="h-4 w-4" />
           </button>
-          <button
-            type="button"
-            onClick={onOpenAddModal}
-            className="inline-flex items-center gap-2 bg-[#F6F5F1] hover:bg-white active:scale-[0.98] text-[#1E1C19] text-[13px] sm:text-[13.5px] font-semibold px-3.5 sm:px-5 py-2.5 rounded-[3px] transition-all shrink-0 cursor-pointer"
-          >
-            <Plus className="w-4 h-4 stroke-[2.25]" />
-            <span>Add Image</span>
-          </button>
+          {!isVideoSection && (
+            <button
+              type="button"
+              onClick={onOpenAddModal}
+              className="inline-flex items-center gap-2 bg-[#F6F5F1] hover:bg-white active:scale-[0.98] text-[#1E1C19] text-[13px] sm:text-[13.5px] font-semibold px-3.5 sm:px-5 py-2.5 rounded-[3px] transition-all shrink-0 cursor-pointer"
+            >
+              <Plus className="w-4 h-4 stroke-[2.25]" />
+              <span>Add Image</span>
+            </button>
+          )}
         </div>
       </div>
     </header>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pencil, EyeOff, Eye, Trash2, Check, X } from "lucide-react";
+import { Pencil, EyeOff, Eye, Trash2, Check, X, Play } from "lucide-react";
 import ImageWithFallback from "../components/ImageWithFallback";
 
 export default function ImageCard({ item, onEdit, onToggleRemove, onDelete }) {
@@ -23,6 +23,13 @@ export default function ImageCard({ item, onEdit, onToggleRemove, onDelete }) {
             isHidden ? "grayscale opacity-60" : ""
           }`}
         />
+
+        {item.videoUrl && (
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-[2px] bg-[#1E1C19]/80 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-wider text-[#F6F5F1]">
+            <Play className="h-3 w-3 fill-current" />
+            Video
+          </span>
+        )}
 
         {/* Status Pill */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">

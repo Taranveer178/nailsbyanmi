@@ -14,6 +14,8 @@ import Footer from "./components/Footer";
 import PrivacyPage from "./components/PrivacyPage";
 import TermsPage from "./components/TermsPage";
 import GalleryPage from "./components/GalleryPage";
+import VideosSection from "./components/VideosSection";
+import VideosPage from "./components/VideosPage";
 import BestSalonSirsaPage from "./components/BestSalonSirsaPage";
 import { startAdminStateSync } from "./admin/galleryStorage";
 
@@ -22,6 +24,7 @@ const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
 const pagePaths = {
   home: "/",
   gallery: "/gallery",
+  videos: "/videos",
   bestSalonSirsa: "/best-salon-in-sirsa",
   admin: "/admin",
   privacy: "/privacy",
@@ -86,6 +89,14 @@ export default function App() {
         keywords:
           "Glam By Anmi gallery, hair transformations Sirsa, nail art Sirsa, eyelash looks Sirsa",
         path: "/gallery",
+      },
+      videos: {
+        title: "Salon Videos | Glam By Anmi Sirsa",
+        description:
+          "Watch salon videos, hair artistry, nail designs, and behind-the-scenes moments from Glam By Anmi in Sirsa.",
+        keywords:
+          "Glam By Anmi videos, salon videos Sirsa, nail art videos, hair styling videos",
+        path: "/videos",
       },
       bestSalonSirsa: {
         title:
@@ -189,6 +200,8 @@ export default function App() {
       <main>
         {activePage === "gallery" ? (
           <GalleryPage onBookNow={handleBookFromSubpage} />
+        ) : activePage === "videos" ? (
+          <VideosPage />
         ) : activePage === "bestSalonSirsa" ? (
           <BestSalonSirsaPage onBookNow={handleBookFromSubpage} />
         ) : activePage === "privacy" ? (
@@ -203,6 +216,7 @@ export default function App() {
             <ServiceMenuSection />
             <NailServicesSection />
             <TransformationsSection />
+            <VideosSection onSeeAll={() => navigateTo("videos")} />
             <StylistSection />
             <TestimonialsSection />
             <GallerySection onSeeAll={() => navigateTo("gallery")} />

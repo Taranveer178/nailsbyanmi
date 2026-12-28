@@ -378,4 +378,12 @@ export const adminSections = [
       },
     ],
   },
+  {
+    id: "videos",
+    number: "14",
+    name: "Studio Videos",
+    subtitle: "Videos shown on the homepage and Videos page",
+    items: [],
+    channelUrl: "",
+  },
 ];
