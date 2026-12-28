@@ -26,7 +26,7 @@ export default function VideoPlayerModal({ video, onClose }) {
         aria-modal="true"
         aria-label={video.title}
         onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-[1000px]"
+        className="relative w-full max-w-[460px]"
       >
         <button
           type="button"
@@ -36,14 +36,14 @@ export default function VideoPlayerModal({ video, onClose }) {
         >
           <X className="h-5 w-5" />
         </button>
-        <div className="aspect-video overflow-hidden rounded-[3px] bg-black shadow-2xl">
+        <div className="mx-auto h-[min(72dvh,720px)] aspect-[9/16] max-w-[90vw] overflow-hidden rounded-[3px] bg-black shadow-2xl">
           {details.type === "file" ? (
             <video
               src={details.embedUrl}
               controls
               autoPlay
               playsInline
-              className="h-full w-full"
+              className="h-full w-full object-contain"
             />
           ) : (
             <iframe

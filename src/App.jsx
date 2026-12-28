@@ -213,10 +213,10 @@ export default function App() {
             <HeroSection />
             <ServiceTicker />
             <StudioSection />
+            <VideosSection onSeeAll={() => navigateTo("videos")} />
             <ServiceMenuSection />
             <NailServicesSection />
             <TransformationsSection />
-            <VideosSection onSeeAll={() => navigateTo("videos")} />
             <StylistSection />
             <TestimonialsSection />
             <GallerySection onSeeAll={() => navigateTo("gallery")} />

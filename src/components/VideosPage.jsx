@@ -43,15 +43,15 @@ export default function VideosPage() {
               Loading the latest videos from YouTube…
             </div>
           ) : videos.length ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
+            <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
               {videos.map((video) => (
                 <button
                   key={video.id}
                   type="button"
                   onClick={() => setActiveVideo(video)}
-                  className="group overflow-hidden rounded-[3px] border border-[#2F2C29]/10 bg-white text-left shadow-[0_12px_30px_-18px_rgba(47,44,41,0.2)] transition-transform hover:-translate-y-1"
+                  className="group w-full max-w-[300px] overflow-hidden rounded-[3px] border border-[#2F2C29]/10 bg-white text-left shadow-[0_12px_30px_-18px_rgba(47,44,41,0.2)] transition-transform hover:-translate-y-1"
                 >
-                  <div className="relative aspect-video overflow-hidden bg-[#2F2C29]">
+                  <div className="relative aspect-[9/16] overflow-hidden bg-[#2F2C29]">
                     <img
                       src={getVideoPoster(video)}
                       alt=""

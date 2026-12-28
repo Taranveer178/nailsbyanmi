@@ -63,41 +63,41 @@ export default function VideosSection({ onSeeAll }) {
             Loading the latest studio videos…
           </p>
         ) : videos.length ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-7">
-          {videos.map((video, index) => (
-            <motion.button
-              key={video.id}
-              type="button"
-              onClick={() => setActiveVideo(video)}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.65, delay: index * 0.08, ease: framerEase }}
-              className="group overflow-hidden rounded-[3px] border border-[#2F2C29]/10 bg-white text-left shadow-[0_12px_30px_-18px_rgba(47,44,41,0.2)]"
-            >
-              <div className="relative aspect-video overflow-hidden bg-[#2F2C29]">
-                <img
-                  src={getVideoPoster(video)}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-                <span className="absolute inset-0 grid place-items-center bg-[#1E1C19]/15 transition-colors group-hover:bg-[#1E1C19]/35">
-                  <span className="grid h-14 w-14 place-items-center rounded-full border border-white/65 bg-[#1E1C19]/55 text-white backdrop-blur-sm">
-                    <Play className="ml-1 h-5 w-5 fill-current" />
+          <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-7">
+            {videos.map((video, index) => (
+              <motion.button
+                key={video.id}
+                type="button"
+                onClick={() => setActiveVideo(video)}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.65, delay: index * 0.08, ease: framerEase }}
+                className="group w-full max-w-[280px] overflow-hidden rounded-[3px] border border-[#2F2C29]/10 bg-white text-left shadow-[0_12px_30px_-18px_rgba(47,44,41,0.2)]"
+              >
+                <div className="relative aspect-[9/16] overflow-hidden bg-[#2F2C29]">
+                  <img
+                    src={getVideoPoster(video)}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute inset-0 grid place-items-center bg-[#1E1C19]/15 transition-colors group-hover:bg-[#1E1C19]/35">
+                    <span className="grid h-14 w-14 place-items-center rounded-full border border-white/65 bg-[#1E1C19]/55 text-white backdrop-blur-sm">
+                      <Play className="ml-1 h-5 w-5 fill-current" />
+                    </span>
                   </span>
-                </span>
-              </div>
-              <div className="p-4 sm:p-5">
-                {video.tag && (
-                  <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-[#8A755F]">
-                    {video.tag}
-                  </span>
-                )}
-                <h3 className="text-[17px] font-medium leading-snug">{video.title}</h3>
-              </div>
-            </motion.button>
-          ))}
+                </div>
+                <div className="p-4 sm:p-5">
+                  {video.tag && (
+                    <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-[#8A755F]">
+                      {video.tag}
+                    </span>
+                  )}
+                  <h3 className="text-[17px] font-medium leading-snug">{video.title}</h3>
+                </div>
+              </motion.button>
+            ))}
           </div>
         ) : (
           <p className="border border-[#2F2C29]/10 bg-white p-5 text-[14px] text-[#6E6961]">
