@@ -90,6 +90,21 @@ export default function VideosPage() {
               </p>
             </div>
           )}
+          {channelUrl && (
+            <div className="mt-12 flex justify-center border-t border-[#2F2C29]/10 pt-10">
+              <a
+                href={channelUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="cta-fill cta-fill--dark group inline-flex items-center gap-3 rounded-[3px] bg-[#2F2C29] px-6 py-3.5 text-[14px] font-medium text-[#F6F5F1]"
+              >
+                <span className="grid h-5 w-7 place-items-center rounded-[4px] bg-red-600 text-white">
+                  <Play className="h-3 w-3 fill-current" />
+                </span>
+                <span>Visit YouTube channel</span>
+              </a>
+            </div>
+          )}
         </div>
       </section>
       {activeVideo && (

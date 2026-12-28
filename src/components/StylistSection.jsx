@@ -1,14 +1,16 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Award, Sparkles } from "lucide-react";
+import { ArrowRight, Award, Play, Sparkles } from "lucide-react";
 import { getVisibleAdminItems, useAdminState } from "../admin/galleryStorage";
 import ImageWithFallback from "./ImageWithFallback";
 
 const framerEase = [0.22, 1, 0.36, 1];
 
 export default function StylistSection() {
-  useAdminState();
+  const { sections } = useAdminState();
   const portrait =
     getVisibleAdminItems("stylist")[0]?.image || "/client 1.webp";
+  const youtubeChannelUrl =
+    sections.find((section) => section.id === "videos")?.channelUrl || "";
 
   return (
     <section
@@ -94,6 +96,21 @@ export default function StylistSection() {
                 </svg>
                 <span>@glam_by_anmi</span>
               </motion.a>
+
+              {youtubeChannelUrl && (
+                <motion.a
+                  href={youtubeChannelUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  whileTap={{ scale: 0.98 }}
+                  className="cta-fill cta-fill--light inline-flex items-center gap-2.5 border border-[#2F2C29]/35 text-[#2F2C29] text-[14px] font-medium px-5 py-3.5 rounded-[3px] transition-colors hover:border-[#8A755F]"
+                >
+                  <span className="grid h-5 w-7 place-items-center rounded-[4px] bg-red-600 text-white">
+                    <Play className="h-3 w-3 fill-current" />
+                  </span>
+                  <span>YouTube channel</span>
+                </motion.a>
+              )}
             </div>
           </motion.div>
 

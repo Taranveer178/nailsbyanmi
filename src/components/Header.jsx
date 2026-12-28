@@ -10,6 +10,7 @@ const navLinks = [
   { name: "Hair", href: "#services" },
   { name: "Nails", href: "#nails" },
   { name: "Stylist", href: "#stylists" },
+  { name: "Videos", page: "videos" },
   { name: "Gallery", page: "gallery" },
 ];
 
