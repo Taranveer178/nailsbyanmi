@@ -15,7 +15,7 @@ export default function VideosSection({ onSeeAll }) {
   const feed = useYouTubeFeed(channelUrl);
   const videos = (channelUrl ? feed.videos : getVisibleAdminItems("videos")).slice(
     0,
-    3
+    4
   );
   const [activeVideo, setActiveVideo] = useState(null);
 
@@ -63,7 +63,7 @@ export default function VideosSection({ onSeeAll }) {
             Loading the latest studio videos…
           </p>
         ) : videos.length ? (
-          <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-7">
+          <div className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-7">
             {videos.map((video, index) => (
               <motion.button
                 key={video.id}
